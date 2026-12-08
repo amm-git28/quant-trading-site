@@ -72,7 +72,8 @@ class Handler(SimpleHTTPRequestHandler):
         if d.get("website"):  # honeypot
             return self.reply(200, {"ok": True})
         name, email, typ = clean(d.get("name"), 120), clean(d.get("email"), 200), str(d.get("type") or "")
-        if not name or "@" not in email or "." not in email or typ not in TYPES or d.get("accredited") is not True:
+        phone = clean(d.get("phone"), 40)
+        if not name or sum(c.isdigit() for c in phone) < 7 or "@" not in email or "." not in email or typ not in TYPES or d.get("accredited") is not True:
             return self.reply(400, {"error": "missing fields"})
         if limited(ip):
             return self.reply(429, {"error": "too many requests"})
@@ -87,6 +88,7 @@ class Handler(SimpleHTTPRequestHandler):
                 "fields": [
                     {"name": "Name", "value": name, "inline": True},
                     {"name": "Email", "value": email, "inline": True},
+                    {"name": "Phone", "value": phone, "inline": True},
                     {"name": "Investor type", "value": typ, "inline": True},
                     {"name": "Accredited / qualified", "value": "Confirmed", "inline": True},
                 ],

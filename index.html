@@ -160,7 +160,8 @@ footer .legal{display:flex;flex-direction:column;gap:10px;max-width:90ch}
     <form id="f" novalidate>
       <label>Full name<input id="fName" name="name" autocomplete="name" required></label>
       <label>Email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
-      <label class="full">Investor type
+      <label>Phone<input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label>Investor type
         <select id="fType" name="type" required>
           <option value="">Choose one</option>
           <option>Individual</option>
@@ -251,12 +252,12 @@ const ro=new ResizeObserver(draw);ro.observe(svg);
 const f=document.getElementById("f"),msg=document.getElementById("msg");
 f.addEventListener("submit",async e=>{
   e.preventDefault();
-  const name=document.getElementById("fName").value.trim(),email=document.getElementById("fEmail").value.trim(),type=document.getElementById("fType").value,acc=document.getElementById("fAcc").checked;
-  if(!name||!/^\S+@\S+\.\S+$/.test(email)||!type){msg.style.color=css("--bad");msg.textContent="Name, valid email and investor type required.";return}
+  const phone=document.getElementById("fPhone").value.trim(),name=document.getElementById("fName").value.trim(),email=document.getElementById("fEmail").value.trim(),type=document.getElementById("fType").value,acc=document.getElementById("fAcc").checked;
+  if(!name||!/^\S+@\S+\.\S+$/.test(email)||phone.replace(/\D/g,"").length<7||!type){msg.style.color=css("--bad");msg.textContent="Name, valid email, phone and investor type required.";return}
   if(!acc){msg.style.color=css("--bad");msg.textContent="Confirm the investor statement.";return}
   const btn=f.querySelector("button");btn.disabled=true;msg.style.color=css("--muted");msg.textContent="Sending…";
   try{
-    const r=await fetch("/api/apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,type,accredited:acc,website:document.getElementById("fWeb").value})});
+    const r=await fetch("/api/apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,phone,type,accredited:acc,website:document.getElementById("fWeb").value})});
     if(!r.ok)throw new Error(r.status);
     f.reset();msg.style.color=css("--text");msg.textContent="Application received. We will be in touch.";
   }catch(err){msg.style.color=css("--bad");msg.textContent="Could not send right now. Please try again later.";}
