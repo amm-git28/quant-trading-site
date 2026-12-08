@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>quant.trading</title>
-<meta name="claude:search" content="Landing page for quant.trading, a quantitative futures fund. It gives a brief overview of the fund's approach, research process and the CME futures it trades, and ends with an investor inquiry form and legal disclosures. Clean white, square-edged design with black type, black and white only, with an illustrative futures price chart.">
+<meta name="claude:search" content="Landing page for quant.trading, a quantitative futures fund. It gives a brief overview of the fund's approach, research process and the CME futures it trades, and opens with an investor application form and legal disclosures. Clean white, square-edged design with black type, black and white only, with an illustrative futures price chart.">
 <meta name="description" content="quant.trading is a quantitative fund trading liquid CME futures with systematic strategies built on its own research platform.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,11 +123,10 @@ footer .legal{display:flex;flex-direction:column;gap:10px;max-width:90ch}
       quant.trading
     </a>
     <nav class="top" aria-label="Sections">
-      <a href="#approach">Approach</a>
       <a href="#process">Process</a>
       <a href="#team">Leadership</a>
     </nav>
-    <a class="cta" href="#invest">Investor inquiries</a>
+    <a class="cta" href="#approach">Apply</a>
   </div>
 </header>
 
@@ -138,7 +137,7 @@ footer .legal{display:flex;flex-direction:column;gap:10px;max-width:90ch}
       <h1>Systematic futures trading.</h1>
       <p class="lede">A quantitative fund trading CME futures. Rules-based. Built in-house.</p>
       <div class="actions">
-        <a class="cta" href="#invest">Investor inquiries</a>
+        <a class="cta" href="#approach">Apply</a>
       </div>
       <ul class="mk" aria-label="Markets traded">
         <li>ES</li><li>NQ</li><li>YM</li><li>RTY</li><li>CL</li><li>GC</li><li>SI</li><li>ZC</li>
@@ -152,12 +151,29 @@ footer .legal{display:flex;flex-direction:column;gap:10px;max-width:90ch}
   </div>
 </div>
 
-<section class="band" id="approach">
+<section class="band inq" id="approach">
   <div class="wrap">
-    <div class="head" style="margin-bottom:0">
-      <h2>Approach</h2>
-      <p>Rules-based strategies. Details for qualified investors only.</p>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <h2>Apply</h2>
+      <p class="muted" style="font-size:17px">Qualified investors only.</p>
     </div>
+    <form id="f" novalidate>
+      <label>Full name<input id="fName" name="name" autocomplete="name" required></label>
+      <label>Email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+      <label class="full">Investor type
+        <select id="fType" name="type" required>
+          <option value="">Choose one</option>
+          <option>Individual</option>
+          <option>Family office</option>
+          <option>Institution</option>
+          <option>Allocator or fund of funds</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label class="chk full"><input id="fAcc" type="checkbox" required> I am an accredited investor or qualified client. This is not an offer of securities.</label>
+      <div class="full"><button class="cta" type="submit">Submit application</button></div>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -185,31 +201,6 @@ footer .legal{display:flex;flex-direction:column;gap:10px;max-width:90ch}
   </div>
 </section>
 
-<section class="band inq" id="invest">
-  <div class="wrap">
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <h2>Investor inquiries</h2>
-      <p class="muted" style="font-size:17px">Qualified investors only.</p>
-    </div>
-    <form id="f" novalidate>
-      <label>Full name<input id="fName" name="name" autocomplete="name" required></label>
-      <label>Email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
-      <label class="full">Investor type
-        <select id="fType" name="type" required>
-          <option value="">Choose one</option>
-          <option>Individual</option>
-          <option>Family office</option>
-          <option>Institution</option>
-          <option>Allocator or fund of funds</option>
-          <option>Other</option>
-        </select>
-      </label>
-      <label class="chk full"><input id="fAcc" type="checkbox" required> I am an accredited investor or qualified client. This is not an offer of securities.</label>
-      <div class="full"><button class="cta" type="submit">Send</button></div>
-      <p id="msg" role="status" aria-live="polite"></p>
-    </form>
-  </div>
-</section>
 </main>
 
 <footer>
