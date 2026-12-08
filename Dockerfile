@@ -1,4 +1,6 @@
-FROM caddy:2-alpine
-COPY Caddyfile /etc/caddy/Caddyfile
-COPY index.html /srv/index.html
-COPY img /srv/img
+FROM python:3.12-slim
+WORKDIR /app
+COPY server.py index.html ./
+COPY img ./img
+ENV PYTHONUNBUFFERED=1
+CMD ["python", "server.py"]

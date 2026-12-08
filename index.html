@@ -170,6 +170,7 @@ footer .legal{display:flex;flex-direction:column;gap:10px;max-width:90ch}
           <option>Other</option>
         </select>
       </label>
+      <input id="fWeb" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="chk full"><input id="fAcc" type="checkbox" required> I am an accredited investor or qualified client. This is not an offer of securities.</label>
       <div class="full"><button class="cta" type="submit">Submit application</button></div>
       <p id="msg" role="status" aria-live="polite"></p>
@@ -248,13 +249,18 @@ const draw=()=>{
 const ro=new ResizeObserver(draw);ro.observe(svg);
 
 const f=document.getElementById("f"),msg=document.getElementById("msg");
-f.addEventListener("submit",e=>{
+f.addEventListener("submit",async e=>{
   e.preventDefault();
   const name=document.getElementById("fName").value.trim(),email=document.getElementById("fEmail").value.trim(),type=document.getElementById("fType").value,acc=document.getElementById("fAcc").checked;
   if(!name||!/^\S+@\S+\.\S+$/.test(email)||!type){msg.style.color=css("--bad");msg.textContent="Name, valid email and investor type required.";return}
   if(!acc){msg.style.color=css("--bad");msg.textContent="Confirm the investor statement.";return}
-  msg.style.color=css("--muted");
-  msg.textContent="Form not connected yet. Nothing was sent.";
+  const btn=f.querySelector("button");btn.disabled=true;msg.style.color=css("--muted");msg.textContent="Sending…";
+  try{
+    const r=await fetch("/api/apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,type,accredited:acc,website:document.getElementById("fWeb").value})});
+    if(!r.ok)throw new Error(r.status);
+    f.reset();msg.style.color=css("--text");msg.textContent="Application received. We will be in touch.";
+  }catch(err){msg.style.color=css("--bad");msg.textContent="Could not send right now. Please try again later.";}
+  btn.disabled=false;
 });
 }
 </script>
